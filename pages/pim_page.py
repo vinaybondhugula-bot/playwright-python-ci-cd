@@ -1,4 +1,7 @@
 from playwright.sync_api import Page
+import uuid
+from playwright.sync_api import Page, TimeoutError as PlaywrightTimeoutError
+
 
 class PIMPage:
 	
@@ -25,6 +28,11 @@ class PIMPage:
 
 		self.save_button = page.locator("button[type='submit']")
 
+		#duplicate error message for employee_id
+		self.employee_id_error = page.locator(
+			".oxd-input-field-error-message"
+			).filter(has_text="Employee Id already exists")
+
 	#Actions 
 	def click_pim(self):
 		self.pim_link.click()
@@ -47,7 +55,27 @@ class PIMPage:
 		self.last_name.fill(last)
 
 	def save_employee(self):
+		# First attempt with the default Employee ID
 		self.save_button.click()
+
+		try:
+			self.employee_id_error.wait_for(
+				state="visible",
+				timeout=2000)
+			print("Employee ID already exists. Generating a new ID.")
+
+			# Generate a random Employee ID
+			random_id = "QA" + uuid.uuid4().hex[:6].upper()
+
+			self.employee_id.fill("")
+			self.employee_id.fill(random_id)
+
+			print("New employee id:",random_id)
+
+			self.save_button.click()
+		except PlaywrightTimeoutError:
+			print("DEfault Employee ID accepted.")
+
 
 
 

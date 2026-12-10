@@ -1,6 +1,7 @@
 from pages.login_page import LoginPage
 from pages.pim_page import PIMPage
 from pages.add_employe_personal import PersonalDetailsPage
+from pathlib import Path
 
 def test_employee_personal_details(orangehrm_page):
 
@@ -50,11 +51,10 @@ def test_employee_personal_details(orangehrm_page):
     personal_page.enter_expiry_date("2026-21-12")
     personal_page.verify_expiry_date("2026-21-12")
 
-    personal_page.upload_attachment(
-        "/Users/mac/Desktop/Triveni_engineering_1M.png"
-        )
+    file_path = Path(__file__).resolve().parents[1] / "test_data" / "Git_hub_picture.png"
+    personal_page.upload_attachment(str(file_path))
     personal_page.verify_attachment_upload(
-        "Triveni_engineering_1M.png"
+        "Git_hub_picture.png"
         )
 
 #pytest tests/test_employee_personal_details.py -v -s

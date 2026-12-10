@@ -4,7 +4,7 @@ from pages.dashboard_page import Dashboard
 
 def test_dashboard_page(orangehrm_page):
 
-    employee_name = "joker john selvam"
+    employee_name = "savina dulvin dulvin"
     leave_type = "CAN - Vacation"
     date = "2026-01-12 to 2026-02-12"
     status = "Pending Approval"

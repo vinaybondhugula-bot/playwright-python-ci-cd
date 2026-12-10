@@ -51,13 +51,13 @@ def pytest_runtest_makereport(item, call):
 
             #    report.extras = extras
 
-@pytest.mark.skip
+#@pytest.mark.skip
 @pytest.fixture
 def orangehrm_page():
 
     with sync_playwright() as p:
         browser = p.chromium.launch(
-            headless=False,
+            headless=True,
             slow_mo=500
             )
         try:
@@ -82,37 +82,4 @@ def orangehrm_page():
 
             page.wait_for_timeout(3000)
 
-            browser.close()
-
-
-@pytest.fixture
-def orangehrm_page():
-    with sync_playwright() as p:
-        browser = p.chromium.launch(headless=True)
-        context = browser.new_context()
-        page = context.new_page()
-
-        page.on("requestfailed", lambda request:
-                print("REQUEST FAILED:", request.url, request.failure))
-
-        page.on("pageerror", lambda error:
-                print("PAGE ERROR:", error))
-
-        try:
-            response = page.goto(
-                "https://opensource-demo.orangehrmlive.com/web/index.php/auth/login",
-                wait_until="commit",
-                timeout=60000
-            )
-
-            print("Response:", response.status if response else None)
-            page.wait_for_timeout(10000)
-            print("URL:", page.url)
-            print("Title:", page.title())
-            print("Username count:",
-                  page.locator("input[name='username']").count())
-
-            yield page
-
-        finally:
             browser.close()

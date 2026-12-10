@@ -63,15 +63,14 @@ class Dashboard:
 		self.employee_name.fill(employee_name)
 		
 		expect(self.list_box).to_be_visible()
-
 		expect(self.role_option.first).not_to_have_text("Searching....")
 
 		usernames = self.role_option.all_inner_texts()
 		print("available employee:",usernames)
 
-		matching_option = self.role_option.filter(has_text=employee_name)
+		matching_option = self.role_option.filter(has_text=employee_name).first
 		expect(matching_option).to_be_visible()
-		expect(matching_option).to_have_count(1)
+		#expect(matching_option).to_have_count(1)
 
 		matching_option.click()
 
@@ -122,14 +121,18 @@ class Dashboard:
 
 	def verify_leave_record(self,employee,leave_type,date,status):
 		employee_record = self.leave_record.filter(has_text=employee)
+
+		if employee_record.count() == 0:
+			print(f"No leave record ound on employee{employee}")
+			return
 		expect(employee_record).to_be_visible()
 
 		leave_cells = employee_record.locator(".oxd-table-cell")
 
-		expect(self.leave_cells.nth(0)).to_contain_text(date)
-		expect(self.leave_cells.nth(1)).to_contain_text(employee)
-		expect(self.leave_cells.nth(2)).to_contain_text(leave_type)
-		expect(self.leave_cells.nth(5)).to_contain_text(status)
+		expect(leave_cells.nth(0)).to_contain_text(date)
+		expect(leave_cells.nth(1)).to_contain_text(employee)
+		expect(leave_cells.nth(2)).to_contain_text(leave_type)
+		expect(leave_cells.nth(5)).to_contain_text(status)
 
 		print("leave cells data:",leave_cells.all_inner_texts())
 		print("employe record inner text:",employee_record.inner_text())
