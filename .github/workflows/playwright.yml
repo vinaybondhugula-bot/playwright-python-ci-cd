@@ -39,6 +39,13 @@ jobs:
           path: reports/allure-results/
           if-no-files-found: ignore
 
+      - name: Generate Allure HTML Report
+        if: always()
+        uses: simple-elf/allure-report-action@v1.7
+        with:
+          allure_results: reports/allure-results
+          allure_report: allure-report
+
 
 
 
