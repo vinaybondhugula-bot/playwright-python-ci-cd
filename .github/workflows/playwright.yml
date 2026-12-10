@@ -30,3 +30,15 @@ jobs:
 
       - name: Run OrangeHRM POM tests
         run: pytest tests/ -v
+
+      - name: Upload Allure Results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: allure-results
+          path: reports/allure-results/
+          if-no-files-found: ignore
+
+
+
+
