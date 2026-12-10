@@ -89,9 +89,9 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           path: allure-report
-
   deploy:
     needs: build_pages
+    if: always() && needs.build_pages.result == 'success'
     runs-on: ubuntu-latest
 
     permissions:
