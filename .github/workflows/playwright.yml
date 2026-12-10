@@ -39,12 +39,28 @@ jobs:
           path: reports/allure-results/
           if-no-files-found: ignore
 
+      - name: Set up Java
+        if: always()
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Install Allure CLI
+        if: always()
+        run: npm install -g allure-commandline
+
       - name: Generate Allure HTML Report
         if: always()
-        uses: simple-elf/allure-report-action@v1.7
+        run: allure generate reports/allure-results --clean -o allure-report
+
+      - name: Upload Allure HTML Report
+        if: always()
+        uses: actions/upload-artifact@v4
         with:
-          allure_results: reports/allure-results
-          allure_report: allure-report
+          name: allure-html-report
+          path: allure-report/
+          if-no-files-found: ignore
 
 
 
