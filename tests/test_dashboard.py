@@ -5,7 +5,7 @@ from config import ORANGEHRM_USERNAME,ORANGEHRM_PASSWORD
 
 def test_dashboard_page(orangehrm_page):
 
-    employee_name = "savina dulvin dulvin"
+    employee_name = "Peter Mac Anderson"
     leave_type = "CAN - Vacation"
     date = "2026-01-12 to 2026-02-12"
     status = "Pending Approval"
