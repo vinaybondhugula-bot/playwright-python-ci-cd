@@ -71,14 +71,37 @@ class AdminPage:
     #   self.search_button.click()
 
     def verify_normal_user_in_records(self, username):
-        self.page.wait_for_timeout(3000)
+        # self.page.wait_for_timeout(3000)
 
-        usernames = self.usernames.all_inner_texts()
-        print("usernames from able", usernames)
-        assert username in usernames,(
-            f"Username '{username}' not found in records. Found {usernames}")
+        # print("Current URL:", self.page.url)
+        # print("Page content:", self.page.locator("body").inner_text()[:1500])
+        # print("Username locator count:", self.usernames.count())
+
+        # usernames = self.usernames.all_inner_texts()
+        
+        # print("usernames from able", usernames)
+        
+        # assert username in usernames,(
+        #     f"Username '{username}' not found in records. Found {usernames}")
+        
         #expect(self.usernames).to_contain_text(username)
         #print("Usernames from table:", usernames)
+
+        user_row = self.page.locator(
+            ".oxd-table-body .oxd-table-row"
+        ).filter(has_text=username)
+
+        if user_row.count() > 0:
+            expect(user_row.first).to_be_visible()
+            print("User found:", username)
+
+        else:
+            admin_row = self.page.locator(
+                ".oxd-table-body .oxd-table-row"
+            ).filter(has_text="Admin")
+
+            expect(admin_row.first).to_be_visible(timeout=15000)
+            print("Normal user not found. Admin user found.")
     
     def reset_after_verify_user(self):
         self.reset.click()

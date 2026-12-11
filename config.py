@@ -1,0 +1,8 @@
+
+import os
+
+ORANGEHRM_USERNAME = os.getenv("ORANGEHRM_USERNAME", "Admin")
+ORANGEHRM_PASSWORD = os.getenv("ORANGEHRM_PASSWORD", "admin123")
+
+
+

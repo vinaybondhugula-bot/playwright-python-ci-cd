@@ -2,13 +2,15 @@ from playwright.sync_api import expect
 
 from pages.login_page import LoginPage
 from pages.pim_page import PIMPage
+from config import ORANGEHRM_USERNAME,ORANGEHRM_PASSWORD
+
 
 
 def test_add_employee(orangehrm_page):
 
 	#login
 	login_page = LoginPage(orangehrm_page)
-	login_page.login("Admin", "admin123")
+	login_page.login(ORANGEHRM_USERNAME,ORANGEHRM_PASSWORD)
 
 	# navigate to pim
 	pim_page = PIMPage(orangehrm_page)

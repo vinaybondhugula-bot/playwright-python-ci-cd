@@ -33,6 +33,9 @@ jobs:
         run: python -m playwright install --with-deps chromium
 
       - name: Run OrangeHRM POM tests
+        env:
+          ORANGEHRM_USERNAME: ${{ secrets.ORANGEHRM_USERNAME }}
+          ORANGEHRM_PASSWORD: ${{ secrets.ORANGEHRM_PASSWORD }}
         run: pytest tests/ -v
 
       - name: Upload Allure Results

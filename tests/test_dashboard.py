@@ -1,5 +1,6 @@
 from pages.login_page import LoginPage
 from pages.dashboard_page import Dashboard
+from config import ORANGEHRM_USERNAME,ORANGEHRM_PASSWORD
 
 
 def test_dashboard_page(orangehrm_page):
@@ -11,7 +12,7 @@ def test_dashboard_page(orangehrm_page):
 
     # Login
     login_page = LoginPage(orangehrm_page)
-    login_page.login("Admin", "admin123")
+    login_page.login(ORANGEHRM_USERNAME,ORANGEHRM_PASSWORD)
 
     # Dashboard
     dashboard = Dashboard(orangehrm_page)

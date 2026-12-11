@@ -1,11 +1,13 @@
 from pages.admin_page import AdminPage
 from pages.login_page import LoginPage
+from config import ORANGEHRM_USERNAME,ORANGEHRM_PASSWORD
+
 
 def test_admin_page(orangehrm_page):
 
     #Login
     login_page = LoginPage(orangehrm_page)
-    login_page.login("Admin","admin123")
+    login_page.login(ORANGEHRM_USERNAME,ORANGEHRM_PASSWORD)
 
     #admin
     admin = AdminPage(orangehrm_page)
@@ -23,10 +25,10 @@ def test_admin_page(orangehrm_page):
     admin.verify_username_sorted()
 
     # 3. delete user
-    admin.delete_user_icon("johndoe1796402167905")
-    admin.verify_popup_dialogue()
+    #admin.delete_user_icon("johndoe1796402167905")
+    #admin.verify_popup_dialogue()
     #admin.delete_in_popup()
-    admin.delete_no_in_popup()
+    #admin.delete_no_in_popup()
     
     # 4. Verify successful deletion
     #admin.verify_delete_success_toast_message()

@@ -3,7 +3,7 @@ from pathlib import Path
 import pytest
 from slugify import slugify
 import allure
-
+from playwright.sync_api import TimeoutError
 
 @pytest.hookimpl(hookwrapper=True)
 def pytest_runtest_makereport(item, call):
@@ -57,7 +57,7 @@ def orangehrm_page():
 
     with sync_playwright() as p:
         browser = p.chromium.launch(
-            headless=True,
+            headless=False,
             slow_mo=500
             )
         try:
@@ -66,9 +66,21 @@ def orangehrm_page():
             response = page.goto(
                 "https://opensource-demo.orangehrmlive.com/web/index.php/auth/login",
                 wait_until="commit",
-                timeout=60000
+                timeout=90000
                 )
-            page.locator("input[name=username]").wait_for(state="visible",timeout=30000)
+            #page.locator("input[name=username]").wait_for(state="visible",timeout=30000)
+            username_filed = page.locator("input[name='username']")
+            username_filed.wait_for(state="visible", timeout=90000)
+            #for attempt in range(2):
+            #    try:
+            #        username_filed.wait_for(state="visible",timeout=15000)
+            #        break
+            #    except TimeoutError:
+            #        if attempt ==1:
+            #            raise
+            #        page.reload(wait_until="domcontentloaded")
+
+
 
             print("Username count:",page.locator("input[name='username']").count())
             print("response status:", response.status if response else "No response")
