@@ -1,3 +1,4 @@
+
 name: Playwright POM Tests
 
 on:
@@ -24,6 +25,13 @@ jobs:
         browser: [chromium, firefox]
 
     steps:
+      - name: Check workflow trigger
+        run: |
+          echo "Event: ${{ github.event_name }}"
+          echo "Schedule: ${{ github.event.schedule }}"
+          echo "Branch: ${{ github.ref }}"
+          date -u
+
       - name: Checkout repository
         uses: actions/checkout@v4
 
