@@ -1,5 +1,3 @@
-
-
 name: Playwright POM Tests
 
 on:
@@ -8,8 +6,7 @@ on:
   pull_request:
     branches: [main]
   schedule:
-    - cron: '30 3 * * *'
-    - cron: '30 8 * * *'
+    - cron: '*/15 * * * *'
   workflow_dispatch:
 
 permissions:
@@ -91,6 +88,7 @@ jobs:
             videos/
             traces/
           if-no-files-found: ignore
+
   build_pages:
     needs: test
     if: always() && github.event_name == 'push' && github.ref == 'refs/heads/main' && needs.test.result != 'cancelled'
@@ -118,4 +116,4 @@ jobs:
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4      
+        uses: actions/deploy-pages@v4
