@@ -120,6 +120,7 @@ class Dashboard:
 
 	def verify_leave_record(self,employee,leave_type,date,status):
 		#expect(self.leave_table).to_be_visible(timeout=20000)
+		self.page.wait_for_load_state("domcontentloaded")
 		employee_record = self.leave_record.filter(has_text=employee)
 
 		if employee_record.count() == 0 or not employee_record.is_visible():
