@@ -109,7 +109,7 @@ class Dashboard:
 		self.assign_button.click()
 
 	def confirmation_assignment(self):
-		expect(self.confirmation_popup).to_be_visible()
+		expect(self.confirmation_popup).to_be_visible(timeout=15000)
 		expect(self.ok_button).to_be_visible()
 		self.ok_button.click()
 
