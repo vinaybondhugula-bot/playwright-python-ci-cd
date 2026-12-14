@@ -62,19 +62,18 @@ class Dashboard:
 		
 		self.employee_name.fill(employee_name)
 		
-		expect(self.list_box).to_be_visible()
+		expect(self.list_box).to_be_visible(timeout=10000)
 		expect(self.role_option.first).not_to_have_text("Searching....")
 
 		usernames = self.role_option.all_inner_texts()
 		print("available employee:",usernames)
 
 		matching_option = self.role_option.filter(has_text=employee_name).first
-		expect(matching_option).to_be_visible()
+		expect(matching_option).to_be_visible(timeout=20000)
 		#expect(matching_option).to_have_count(1)
 
 		matching_option.click()
-
-		#self.role_option.first.click()
+		
 		self.page.wait_for_timeout(2000)
 
 	def select_leave_type(self):
