@@ -6,8 +6,11 @@ class PersonalDetailsPage:
         self.page = page
 
         # locators
-        self.nationality = page.locator(".oxd-input-group").filter(
-            has=page.get_by_text("Nationality",exact=True)).locator(".oxd-select-text")
+        #self.nationality = page.locator(".oxd-input-group").filter(
+        #    has=page.get_by_text("Nationality",exact=True)).locator(".oxd-select-text")
+        self.nationality = page.get_by_text(
+            "Nationality", exact=True
+            ).locator("xpath=../../..").locator(".oxd-select-text")
         self.marital_status = page.locator(".oxd-input-group").filter(
             has=page.get_by_text("Marital Status",exact=True)).locator(".oxd-select-text")
         self.gender_group = page.locator(".oxd-input-group").filter(
@@ -23,9 +26,16 @@ class PersonalDetailsPage:
         self.file_input = page.locator("input[type='file']")
         self.browse_button = page.locator(".oxd-file-button")
         
-    def select_nationality(self,country):
+    #def select_nationality(self,country):
+    #    self.nationality.click()
+    #    self.page.get_by_text(country,exact=True).click()
+    def select_nationality(self, country):
+        expect(self.nationality).to_be_visible(timeout=15000)
         self.nationality.click()
-        self.page.get_by_text(country,exact=True).click()
+
+        country_option = self.page.get_by_text(country, exact=True)
+        expect(country_option).to_be_visible(timeout=15000)
+        country_option.click()
 
     def verify_nationality(self,country):
         expect(self.nationality).to_contain_text(country)
