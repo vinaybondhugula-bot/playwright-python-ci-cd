@@ -117,7 +117,7 @@ class Dashboard:
 	def leave_list_click(self):
 		#verify details in leave list
 		expect(self.leave_list).to_be_visible()
-		self.leave_list.click()
+		self.leave_list.click(no_wait_after=True)
 
 	def verify_leave_record(self,employee,leave_type,date,status):
 		employee_record = self.leave_record.filter(has_text=employee)
