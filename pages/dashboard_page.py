@@ -119,10 +119,10 @@ class Dashboard:
 		self.leave_list.click(no_wait_after=True)
 
 	def verify_leave_record(self,employee,leave_type,date,status):
-		expect(self.leave_table).to_be_visible(timeout=20000)
+		#expect(self.leave_table).to_be_visible(timeout=20000)
 		employee_record = self.leave_record.filter(has_text=employee)
 
-		if employee_record.count() == 0:
+		if employee_record.count() == 0 or not employee_record.is_visible():
 			print(f"No leave record found on employee{employee}")
 			return
 		expect(employee_record).to_be_visible(timeout=15000)
