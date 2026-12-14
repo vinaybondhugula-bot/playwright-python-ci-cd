@@ -50,8 +50,8 @@ def test_employee_personal_details(orangehrm_page):
     personal_page.select_gender("Female")
     personal_page.verify_gender("Female")
 
-    personal_page.enter_expiry_date("2026-21-12")
-    personal_page.verify_expiry_date("2026-21-12")
+    personal_page.enter_expiry_date("2026-12-21")
+    personal_page.verify_expiry_date("2026-12-21")
 
     file_path = Path(__file__).resolve().parents[1] / "test_data" / "Git_hub_picture.png"
     personal_page.upload_attachment(str(file_path))

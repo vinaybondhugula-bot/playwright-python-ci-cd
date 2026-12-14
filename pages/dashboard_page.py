@@ -119,12 +119,13 @@ class Dashboard:
 		self.leave_list.click(no_wait_after=True)
 
 	def verify_leave_record(self,employee,leave_type,date,status):
+		expect(self.leave_table).to_be_visible(timeout=20000)
 		employee_record = self.leave_record.filter(has_text=employee)
 
 		if employee_record.count() == 0:
-			print(f"No leave record ound on employee{employee}")
+			print(f"No leave record found on employee{employee}")
 			return
-		expect(employee_record).to_be_visible()
+		expect(employee_record).to_be_visible(timeout=15000)
 
 		leave_cells = employee_record.locator(".oxd-table-cell")
 
