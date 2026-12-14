@@ -1,0 +1,34 @@
+
+name: Playwright Docker Tests
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'Dockerfile'
+      - '.dockerignore'
+      - 'requirements.txt'
+      - 'pytest.ini'
+      - 'conftest.py'
+      - 'config.py'
+      - 'pages/**'
+      - 'tests/**'
+      - '.github/workflows/docker.yml'
+      - 'test_data/**'
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  docker-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build Docker image
+        run: docker build -t playwright-qa .
+
+      - name: Run Playwright tests inside Docker
+        run: docker run --rm playwright-qa
