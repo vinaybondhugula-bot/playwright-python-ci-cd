@@ -30,5 +30,41 @@ jobs:
       - name: Build Docker image
         run: docker build -t playwright-qa .
 
+      - name: Create Allure results folder
+        run: mkdir -p reports/allure-results
+
       - name: Run Playwright tests inside Docker
-        run: docker run --rm playwright-qa
+        run: |
+          docker run --rm \
+            -v "${{ github.workspace }}/reports/allure-results:/app/reports/allure-results" \
+            playwright-qa
+
+      - name: Upload Docker Allure results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: docker-allure-results
+          path: reports/allure-results/
+          if-no-files-found: warn
+      - name: Set up Java
+        if: always()
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Install Allure CLI
+        if: always()
+        run: npm install -g allure-commandline
+
+      - name: Generate Docker Allure HTML Report
+        if: always()
+        run: allure generate reports/allure-results --clean -o docker-allure-report
+
+      - name: Upload Docker Allure HTML Report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: docker-allure-html-report
+          path: docker-allure-report/
+          if-no-files-found: warn
