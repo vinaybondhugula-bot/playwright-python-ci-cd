@@ -27,10 +27,11 @@ class PersonalDetailsPage:
     #    self.nationality.click()
     #    self.page.get_by_text(country,exact=True).click()
     def select_nationality(self, country):
-        expect(self.nationality).to_be_visible(timeout=15000)
+        self.page.wait_for_load_state("domcontentloaded")
+        expect(self.nationality).to_be_visible(timeout=20000)
         self.nationality.click()
 
-        country_option = self.page.get_by_text(country, exact=True)
+        country_option = self.page.get_by_role("option",name=country, exact=True)
         expect(country_option).to_be_visible(timeout=15000)
         country_option.click()
 
