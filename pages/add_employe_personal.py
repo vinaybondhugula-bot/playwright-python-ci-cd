@@ -6,11 +6,8 @@ class PersonalDetailsPage:
         self.page = page
 
         # locators
-        #self.nationality = page.locator(".oxd-input-group").filter(
-        #    has=page.get_by_text("Nationality",exact=True)).locator(".oxd-select-text")
-        self.nationality = page.get_by_text(
-            "Nationality", exact=True
-            ).locator("xpath=../../..").locator(".oxd-select-text")
+        self.nationality = page.locator(".oxd-input-group").filter(
+            has=page.get_by_text("Nationality",exact=True)).locator(".oxd-select-text")
         self.marital_status = page.locator(".oxd-input-group").filter(
             has=page.get_by_text("Marital Status",exact=True)).locator(".oxd-select-text")
         self.gender_group = page.locator(".oxd-input-group").filter(

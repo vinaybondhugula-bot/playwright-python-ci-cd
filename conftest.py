@@ -85,13 +85,11 @@ def orangehrm_page(request):
 
 
         try:
-            page = browser.new_page()
-
             response = page.goto(
                 "https://opensource-demo.orangehrmlive.com/web/index.php/auth/login",
-                wait_until="commit",
+                wait_until="domcontentloaded",
                 timeout=90000
-                )
+                )#commit or domcontentloaded
             #page.locator("input[name=username]").wait_for(state="visible",timeout=30000)
             username_filed = page.locator("input[name='username']")
             username_filed.wait_for(state="visible", timeout=90000)

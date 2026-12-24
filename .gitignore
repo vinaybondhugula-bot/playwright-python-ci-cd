@@ -21,3 +21,11 @@ github_token.txt
 git-one/
 allure.zip
 allure-html-report/
+*.pyc
+*.log
+
+# Separate practice files
+api_tests/
+sql_practice/
+orange.html
+test_authpopup.py

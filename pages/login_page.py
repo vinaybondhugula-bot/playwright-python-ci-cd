@@ -19,7 +19,7 @@ class LoginPage:
         self.password.fill(password)
 
     def click_login(self):
-        self.login_button.click()
+        self.login_button.click(no_wait_after=True)
 
     # Reusable login method
     def login(self, username, password):
