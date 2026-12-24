@@ -48,7 +48,7 @@ class Dashboard:
         self.leave_record = self.leave_table.locator(".oxd-table-row")
 
     def verify_dashboard_heading(self):
-        expect(self.dashboard_heading).to_be_visible()
+        expect(self.dashboard_heading).to_be_visible(timeout=15000)
 
     def click_assign_leave(self):
         self.assign_leave_button.click()

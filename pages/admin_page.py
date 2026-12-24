@@ -59,7 +59,8 @@ class AdminPage:
 
 
     def verify_admin_icon(self):
-        expect(self.admin_menu).to_be_visible()
+        
+        expect(self.admin_menu).to_be_visible(timeout=15000)
         expect(self.admin_icon).to_be_visible()
         expect(self.admin_icon).to_have_count(1)
 

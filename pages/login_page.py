@@ -1,5 +1,4 @@
-from playwright.sync_api import Page
-
+from playwright.sync_api import Page, expect
 
 class LoginPage:
 
@@ -26,6 +25,14 @@ class LoginPage:
         self.enter_username(username)
         self.enter_password(password)
         self.click_login()
+
+        self.page.wait_for_url("**/dashboard/index", timeout=30000)
+        expect(
+            self.page.get_by_role("heading", name="Dashboard", exact=True)
+        ).to_be_visible()
+        # print("URL after login:", self.page.url)
+        # print("Page title:", self.page.title())
+        # print("Page content:", self.page.locator("body").inner_text()[:1000])
 
 #login_page = LoginPage(page)
 #login_page.login("Admin","admin123")
